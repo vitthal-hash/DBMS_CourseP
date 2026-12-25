@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RetailDB e-commerce and database management demo">
+  <title>RetailDB — Online Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" data-home-link aria-label="RetailDB home"><span class="brand-mark">r</span><span class="brand-text">retail<span>db</span></span></a>
+      <form id="search-form" class="searchbox" role="search">
+        <input id="search-input" type="search" placeholder="Search for products, brands and more" autocomplete="off">
+        <button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+      <nav class="top-actions">
+        <button class="login-btn" id="account-button"><span id="account-label">Login</span></button>
+        <button class="nav-action hidden" id="logout-button" title="Sign out of this tab"><span>⎋</span><span>Sign out</span></button>
+        <button class="nav-action" id="wishlist-button"><span>♡</span><span>Wishlist</span></button>
+        <button class="nav-action" id="wallet-button"><span>₹</span><span>Wallet</span></button>
+        <button class="nav-action" id="orders-button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>Orders</span></button>
+        <button class="nav-action" id="cart-button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.3a1 1 0 0 0 1-.8L21 7H6"/></svg><span>Cart</span><b id="cart-count">0</b></button>
+      </nav>
+    </div>
+  </header>
+  <nav class="category-bar" id="category-bar" aria-label="Categories"></nav>
+
+  <main id="view" class="page"></main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h4>About</h4><a>About RetailDB</a><a>Careers</a><a>Press</a><a>Corporate info</a></div>
+      <div><h4>Help</h4><a>Payments</a><a>Shipping</a><a>Cancellation &amp; returns</a><a>FAQ</a></div>
+      <div><h4>Policy</h4><a>Return policy</a><a>Terms of use</a><a>Security</a><a>Privacy</a></div>
+      <div><h4>Project</h4><a>Express + MySQL</a><a>Audit triggers</a><a>Transaction-safe checkout</a><a>Academic demo</a></div>
+      <div class="footer-brand"><a class="brand" href="/" data-home-link><span class="brand-mark">r</span><span class="brand-text">retail<span>db</span></span></a><p>A learning project built around thoughtful shopping and a reliable database.</p></div>
+    </div>
+    <div class="footer-base"><span>© 2026 RetailDB · Academic demo</span><span>Payments are simulated. No real money is collected.</span></div>
+  </footer>
+
+  <button id="dbms-toggle" class="dbms-toggle" type="button" aria-expanded="true" aria-controls="dbms-panel">
+    <span class="dbms-toggle-dot"></span><span>DBMS Simulator</span><span class="dbms-toggle-chevron">›</span>
+  </button>
+  <aside id="dbms-panel" class="dbms-panel" aria-label="DBMS execution simulator">
+    <div class="dbms-panel-head">
+      <div><span class="dbms-kicker">DATABASE OBSERVER</span><h2>DBMS Simulator</h2><p>Every click, and what it did to MySQL &amp; MongoDB</p></div>
+      <button id="dbms-collapse" class="dbms-icon-btn" type="button" aria-label="Collapse simulator">−</button>
+    </div>
+    <div class="dbms-scope"><span class="dbms-live-dot"></span> LIVE · EVERY CLICK TRACED <span id="dbms-connection-state">connecting…</span></div>
+    <div class="dbms-tabs">
+      <button class="active" data-dbms-tab="live" type="button">Live</button>
+      <button data-dbms-tab="tables" type="button">Tables</button>
+    </div>
+    <div id="dbms-live" class="dbms-view"></div>
+    <div id="dbms-tables" class="dbms-view hidden"></div>
+    <div class="dbms-panel-foot"><button id="dbms-clear" type="button">Clear clicks</button><span>Traces are per browser tab and kept in memory.</span></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button><div id="modal-content"></div>
+    </section>
+  </div>
+  <script src="/js/tab-session.js"></script>
+  <script src="/js/site-config.js"></script>
+  <script src="/js/simulator.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

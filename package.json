@@ -1,0 +1,24 @@
+{
+  "name": "retaildb",
+  "version": "1.0.0",
+  "description": "An e-commerce DBMS project: business logic in MySQL procedures and triggers, MongoDB for catalog data, and a live DBMS simulator.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup:db": "node scripts/setup_db.js",
+    "verify:db": "node scripts/verify_db.js",
+    "test:db": "node scripts/test_db.js",
+    "backup:db": "node scripts/backup_db.js",
+    "restore:db": "node scripts/restore_db.js",
+    "seed:mongo": "node mongo/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mongodb": "^6.22.0",
+    "mysql2": "^3.12.0"
+  }
+}
